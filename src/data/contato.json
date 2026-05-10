@@ -8,7 +8,7 @@
     "label": "Contato",
     "title": "Fale",
     "titleAccent": "conosco",
-    "subtitle": "Tem uma dúvida, sugestão de produto ou quer propor uma parceria? Adoramos ouvir nossos leitores."
+    "subtitle": "Tem uma dúvida, sugestão de notícia ou quer propor uma parceria? Adoramos ouvir nossos leitores."
   },
   "methods": [
     {
@@ -40,10 +40,22 @@
     "subjectLabel": "Assunto",
     "subjectPlaceholder": "Selecione um assunto",
     "subjects": [
-      { "value": "sugestao", "label": "Sugestão de produto" },
-      { "value": "duvida", "label": "Dúvida sobre um review" },
-      { "value": "parceria", "label": "Proposta de parceria" },
-      { "value": "outro", "label": "Outro" }
+      {
+        "value": "sugestao",
+        "label": "Sugestão de produto"
+      },
+      {
+        "value": "duvida",
+        "label": "Dúvida sobre um review"
+      },
+      {
+        "value": "parceria",
+        "label": "Proposta de parceria"
+      },
+      {
+        "value": "outro",
+        "label": "Outro"
+      }
     ],
     "messageLabel": "Mensagem",
     "messagePlaceholder": "Sua mensagem...",
@@ -53,10 +65,22 @@
   "faq": {
     "title": "Perguntas Frequentes",
     "items": [
-      { "q": "Vocês testam todos os produtos que recomendam?", "a": "Sim. Cada produto é testado por no mínimo 7 dias antes de publicarmos um review. Em alguns casos, acompanhamos o produto por semanas." },
-      { "q": "Como vocês ganham dinheiro?", "a": "Através de links de afiliado. Quando você compra um produto pelo nosso link, recebemos uma pequena comissão sem custo adicional para você. Isso nos permite manter o blog 100% gratuito." },
-      { "q": "Posso sugerir um produto para review?", "a": "Claro! Use o formulário abaixo ou mande um e-mail. Priorizamos produtos mais pedidos pela nossa comunidade." },
-      { "q": "Vocês fazem parcerias com marcas?", "a": "Fazemos parcerias editoriais com marcas, mas nunca comprometemos nossa opinião. Todo conteúdo patrocinado é claramente identificado." }
+      {
+        "q": "Vocês testam todos os produtos que recomendam?",
+        "a": "Sim. Cada produto é testado por no mínimo 7 dias antes de publicarmos um review. Em alguns casos, acompanhamos o produto por semanas."
+      },
+      {
+        "q": "Como vocês ganham dinheiro?",
+        "a": "Através de links de afiliado. Quando você compra um produto pelo nosso link, recebemos uma pequena comissão sem custo adicional para você. Isso nos permite manter o blog 100% gratuito."
+      },
+      {
+        "q": "Posso sugerir um produto para review?",
+        "a": "Claro! Use o formulário abaixo ou mande um e-mail. Priorizamos produtos mais pedidos pela nossa comunidade."
+      },
+      {
+        "q": "Vocês fazem parcerias com marcas?",
+        "a": "Fazemos parcerias editoriais com marcas, mas nunca comprometemos nossa opinião. Todo conteúdo patrocinado é claramente identificado."
+      }
     ]
   }
 }

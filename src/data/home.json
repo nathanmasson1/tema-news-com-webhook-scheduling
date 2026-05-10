@@ -1,8 +1,8 @@
 {
   "hero": {
-    "badge": "Blog de Reviews & Recomendações",
-    "title": "Descubra os Melhores Produtos para Review",
-    "subtitle": "Reviews honestos, comparativos detalhados e recomendações dos melhores produtos físicos e digitais do mercado.",
+    "badge": "Seu Portal de Notícias",
+    "title": "Fique sempre informado",
+    "subtitle": "O Maior Portal de Notícias do brasil",
     "ctaPrimary": {
       "text": "Ver Recomendações",
       "href": "/blog"
@@ -54,29 +54,22 @@
         "detail": "Para nossos leitores"
       }
     ],
-    "brands": [
-      "Amazon",
-      "Hotmart",
-      "Mercado Livre",
-      "Shopee",
-      "Eduzz",
-      "Monetizze"
-    ]
+    "brands": []
   },
   "postsGrid": {
-    "label": "Blog",
-    "title": "Últimos Posts",
-    "subtitle": "Confira nossos reviews mais recentes, dicas e comparativos para fazer as melhores escolhas.",
-    "limit": 6,
-    "ctaText": "Ver Todos os Posts",
+    "label": "Notícias",
+    "title": "Últimas Notícias",
+    "subtitle": "Confira as últimas notícias",
+    "limit": 20,
+    "ctaText": "Ver Mais Notícias",
     "ctaHref": "/blog"
   },
   "about": {
     "label": "Sobre Nós",
-    "title": "Ajudamos você a fazer",
-    "titleAccent": "as melhores escolhas",
-    "text1": "Somos apaixonados por encontrar os melhores produtos do mercado. Nosso blog nasceu da vontade de ajudar pessoas a tomar decisões de compra mais inteligentes, economizando tempo e dinheiro.",
-    "text2": "Avaliamos produtos físicos das maiores lojas online e produtos digitais das principais plataformas, sempre com honestidade e transparência.",
+    "title": "A maior equipe Editorial",
+    "titleAccent": "do Brasil",
+    "text1": "Somos apaixonados por encontrar as melhores notícias do Brasil",
+    "text2": "Notícias com honestidade e transparência.",
     "ctaPrimary": {
       "text": "Saiba Mais",
       "href": "/sobre"
@@ -88,8 +81,8 @@
     "features": [
       {
         "number": "01",
-        "title": "Análises Detalhadas",
-        "description": "Testamos e avaliamos cada produto com critérios rigorosos antes de recomendar."
+        "title": "Equipe Editorial",
+        "description": "Toda notícias é checada antes"
       },
       {
         "number": "02",

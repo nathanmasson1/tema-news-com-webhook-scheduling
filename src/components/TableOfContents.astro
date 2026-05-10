@@ -20,7 +20,7 @@ const showMobile = variant === 'mobile' || variant === 'both';
   <>
     {/* Desktop TOC */}
     {showDesktop && <nav class="toc toc-desktop" aria-label="Sumário do artigo">
-      <h4 class="toc-title">Neste artigo</h4>
+      <p class="toc-title">Neste artigo</p>
       <ul class="toc-list">
         {filteredHeadings.map((heading) => (
           <li class:list={['toc-item', { 'toc-item-sub': heading.depth === 3 }]}>

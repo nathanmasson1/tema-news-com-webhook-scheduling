@@ -20,8 +20,9 @@ const disclaimer = footer.disclaimer || '';
 
 <footer class="footer" id="contato">
   <div class="footer-top">
-    <div class="container">
+    <div class="container footer-top-inner">
       <div class="footer-cta animate-on-scroll">
+        <span class="footer-label">Newsletter</span>
         <h2 class="footer-cta-title">
           {cta.title}
           <span class="footer-cta-accent">{cta.titleAccent}</span>
@@ -34,7 +35,6 @@ const disclaimer = footer.disclaimer || '';
   <div class="footer-main">
     <div class="container">
       <div class="footer-grid">
-        <!-- Column 1: About -->
         <div class="footer-col footer-col-about">
           <a href="/" class="footer-logo">
             {siteLogo ? (
@@ -59,9 +59,7 @@ const disclaimer = footer.disclaimer || '';
             <h3 class="footer-heading">{col.heading}</h3>
             <ul class="footer-links">
               {(col.links || []).map((link: any) => (
-                <li>
-                  <a href={link.href} class="footer-link">{link.label}</a>
-                </li>
+                <li><a href={link.href} class="footer-link">{link.label}</a></li>
               ))}
             </ul>
           </div>
@@ -80,149 +78,128 @@ const disclaimer = footer.disclaimer || '';
 
 <style>
   .footer {
-    background-color: var(--color-bg-dark);
-    color: #ccc;
+    background: var(--color-bg-dark);
+    color: rgba(255, 255, 255, 0.78);
   }
 
-  /* CTA Section */
   .footer-top {
-    padding: var(--space-4xl) 0;
-    background: var(--color-primary);
-    position: relative;
-    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 5px solid var(--color-primary);
+    padding: var(--space-3xl) 0;
   }
 
-  .footer-top::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    opacity: 0.05;
-    background-image: radial-gradient(#fff 1px, transparent 1px);
-    background-size: 24px 24px;
+  .footer-top-inner {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: var(--space-xl);
+    padding-top: var(--space-xl);
   }
 
-  .footer-cta {
-    text-align: center;
-    position: relative;
-    z-index: 1;
+  .footer-label {
+    color: var(--color-primary-lighter);
+    display: block;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-extrabold);
+    margin-bottom: var(--space-sm);
+    text-transform: uppercase;
   }
 
   .footer-cta-title {
-    font-family: var(--font-heading);
+    color: #fff;
     font-size: var(--fs-3xl);
     font-weight: var(--fw-extrabold);
-    color: #fff;
     margin-bottom: var(--space-md);
-    letter-spacing: var(--ls-tight);
   }
 
   .footer-cta-accent {
-    font-family: var(--font-display);
-    font-weight: var(--fw-regular);
-    font-style: italic;
-    color: var(--color-primary-lighter);
+    color: var(--color-accent-light);
   }
 
   .footer-cta-text {
+    color: rgba(255, 255, 255, 0.68);
     font-size: var(--fs-md);
-    color: rgba(255, 255, 255, 0.75);
-    max-width: 480px;
-    margin: 0 auto;
-    font-weight: var(--fw-light);
+    max-width: 540px;
   }
 
-  /* Main footer */
   .footer-main {
-    padding: var(--space-4xl) 0 var(--space-3xl);
+    padding: var(--space-3xl) 0;
   }
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.8fr 1fr 1fr;
-    gap: var(--space-4xl);
+    gap: var(--space-3xl);
+    grid-template-columns: 1.6fr 1fr 1fr;
   }
 
   .footer-logo {
-    display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
-    text-decoration: none;
-    margin-bottom: var(--space-xl);
-  }
-
-  .footer-logo:hover {
     color: #fff;
+    display: inline-flex;
+    gap: 0.65rem;
+    margin-bottom: var(--space-lg);
   }
 
   .footer-logo-mark {
-    display: flex;
     align-items: center;
+    background: var(--color-primary);
+    color: #fff;
+    display: flex;
+    font-weight: var(--fw-extrabold);
+    height: 32px;
     justify-content: center;
     width: 32px;
-    height: 32px;
-    background: var(--color-primary-medium);
-    color: #fff;
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-style: italic;
-    border-radius: var(--radius-sm);
   }
 
   .footer-logo-text {
-    font-family: var(--font-heading);
-    font-size: var(--fs-lg);
-    font-weight: var(--fw-bold);
     color: #fff;
-    letter-spacing: var(--ls-tight);
+    font-family: var(--font-heading);
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-extrabold);
   }
 
   .footer-logo-image {
+    display: block;
     height: 38px;
     width: auto;
-    display: block;
   }
 
   .footer-about {
+    color: rgba(255, 255, 255, 0.52);
     font-size: var(--fs-sm);
     line-height: var(--lh-relaxed);
-    color: rgba(255, 255, 255, 0.4);
-    margin-bottom: var(--space-xl);
-    max-width: 340px;
-    font-weight: var(--fw-light);
+    max-width: 360px;
   }
 
   .footer-social {
     display: flex;
     gap: var(--space-sm);
+    margin-top: var(--space-lg);
   }
 
   .footer-social-link {
-    display: flex;
     align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    height: 38px;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.05);
-    color: rgba(255, 255, 255, 0.5);
     transition: all var(--transition-base);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    width: 38px;
   }
 
   .footer-social-link:hover {
-    background: var(--color-primary-medium);
+    background: var(--color-primary);
     color: #fff;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba(45, 106, 79, 0.3);
   }
 
   .footer-heading {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    color: #fff;
     font-size: var(--fs-xs);
-    font-weight: var(--fw-semibold);
-    color: rgba(255, 255, 255, 0.3);
-    margin-bottom: var(--space-xl);
+    font-weight: var(--fw-extrabold);
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-sm);
     text-transform: uppercase;
-    letter-spacing: var(--ls-widest);
   }
 
   .footer-links {
@@ -232,58 +209,51 @@ const disclaimer = footer.disclaimer || '';
   }
 
   .footer-link {
+    color: rgba(255, 255, 255, 0.6);
     font-size: var(--fs-sm);
-    color: rgba(255, 255, 255, 0.55);
-    transition: all var(--transition-fast);
-    font-weight: var(--fw-light);
-    display: inline-block;
   }
 
   .footer-link:hover {
     color: #fff;
-    transform: translateX(4px);
   }
 
-  /* Bottom bar */
   .footer-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    padding: var(--space-xl) 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: var(--space-lg) 0;
   }
 
   .footer-bottom-inner {
-    display: flex;
-    justify-content: space-between;
     align-items: center;
+    display: flex;
     gap: var(--space-xl);
+    justify-content: space-between;
   }
 
-  .footer-copy {
+  .footer-copy,
+  .footer-disclaimer {
+    color: rgba(255, 255, 255, 0.38);
     font-size: var(--fs-xs);
-    color: rgba(255, 255, 255, 0.25);
   }
 
   .footer-disclaimer {
-    font-size: var(--fs-xs);
-    color: rgba(255, 255, 255, 0.2);
-    max-width: 440px;
-    text-align: right;
     line-height: var(--lh-normal);
+    max-width: 460px;
+    text-align: right;
   }
 
   @media (max-width: 768px) {
     .footer-grid {
       grid-template-columns: 1fr;
-      gap: var(--space-2xl);
     }
 
     .footer-bottom-inner {
+      align-items: flex-start;
       flex-direction: column;
-      text-align: center;
     }
 
     .footer-disclaimer {
-      text-align: center;
       max-width: 100%;
+      text-align: left;
     }
   }
 </style>

@@ -6,43 +6,85 @@ import { isPostPublic } from '../../lib/postVisibility';
 
 const posts = (await getCollection('blog', ({ data }) => isPostPublic(data)))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const featured = posts[0];
+const latest = posts.slice(1);
+const categories = [...new Set(posts.map((post) => post.data.category))];
+
+const categoryLabels: Record<string, string> = {
+  'produtos-fisicos': 'Produtos Físicos',
+  'produtos-digitais': 'Produtos Digitais',
+  'reviews': 'Reviews',
+  'dicas': 'Dicas',
+  'comparativos': 'Comparativos',
+};
 ---
 
 <BaseLayout
   title="Blog"
-  description="Todos os nossos artigos, reviews e recomendações de produtos físicos e digitais."
+  description="Todos os artigos, reviews e recomendações em formato de portal de notícias."
 >
   <section class="blog-hero">
-    <div class="blog-hero-bg"></div>
     <div class="container blog-hero-inner">
-      <span class="section-label">Blog</span>
-      <h1 class="blog-hero-title">
-        Todos os
-        <span class="blog-hero-accent">Posts</span>
-      </h1>
-      <p class="section-subtitle">
-        Explore nossos artigos, reviews detalhados e comparativos dos melhores produtos.
+      <div>
+        <span class="section-label">Arquivo</span>
+        <h1 class="blog-hero-title">Notícias, reviews e guias de compra</h1>
+      </div>
+      <p class="blog-hero-text">
+        Acompanhe as publicações mais recentes da redação, com análises de produtos, comparativos e recomendações práticas.
       </p>
     </div>
   </section>
 
   <section class="blog-posts section">
     <div class="container">
-      <div class="blog-grid stagger-children">
-        {posts.map((post) => (
+      {featured && (
+        <div class="blog-featured">
           <PostCard
-            title={post.data.title}
-            description={post.data.description}
-            pubDate={post.data.pubDate}
-            image={post.data.image}
-            imageAlt={post.data.imageAlt}
-            category={post.data.category}
-            slug={post.id}
-            rating={post.data.rating}
-            badge={post.data.badge}
-            priceRange={post.data.priceRange}
+            title={featured.data.title}
+            description={featured.data.description}
+            pubDate={featured.data.pubDate}
+            image={featured.data.image}
+            imageAlt={featured.data.imageAlt}
+            category={featured.data.category}
+            slug={featured.id}
+            rating={featured.data.rating}
+            badge={featured.data.badge}
+            priceRange={featured.data.priceRange}
+            variant="featured"
           />
-        ))}
+        </div>
+      )}
+
+      <div class="blog-layout">
+        <div class="blog-grid stagger-children">
+          {latest.map((post) => (
+            <PostCard
+              title={post.data.title}
+              description={post.data.description}
+              pubDate={post.data.pubDate}
+              image={post.data.image}
+              imageAlt={post.data.imageAlt}
+              category={post.data.category}
+              slug={post.id}
+              rating={post.data.rating}
+              badge={post.data.badge}
+              priceRange={post.data.priceRange}
+            />
+          ))}
+        </div>
+
+        <aside class="blog-sidebar" aria-label="Editorias">
+          <h2>Editorias</h2>
+          <ul>
+            {categories.map((category) => (
+              <li>
+                <span>{categoryLabels[category] || category}</span>
+                <strong>{posts.filter((post) => post.data.category === category).length}</strong>
+              </li>
+            ))}
+          </ul>
+        </aside>
       </div>
     </div>
   </section>
@@ -50,45 +92,87 @@ const posts = (await getCollection('blog', ({ data }) => isPostPublic(data)))
 
 <style>
   .blog-hero {
-    position: relative;
-    padding: calc(var(--navbar-height) + var(--space-4xl)) 0 var(--space-4xl);
-    text-align: center;
-    overflow: hidden;
+    padding: calc(var(--navbar-height) + var(--space-3xl)) 0 var(--space-2xl);
   }
 
-  .blog-hero-bg {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 70% 50% at 50% 30%, rgba(216, 243, 220, 0.4) 0%, transparent 70%),
-      var(--color-bg-warm);
-    z-index: -1;
+  .blog-hero-inner {
+    border-bottom: 4px double var(--color-text);
+    display: grid;
+    gap: var(--space-xl);
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.45fr);
+    padding-bottom: var(--space-xl);
   }
 
   .blog-hero-title {
-    font-family: var(--font-heading);
     font-size: var(--fs-5xl);
     font-weight: var(--fw-extrabold);
-    letter-spacing: var(--ls-tight);
-    margin-bottom: var(--space-lg);
+    line-height: var(--lh-tight);
   }
 
-  .blog-hero-accent {
-    font-family: var(--font-display);
-    font-weight: var(--fw-regular);
-    font-style: italic;
-    color: var(--color-primary);
+  .blog-hero-text {
+    align-self: end;
+    color: var(--color-text-secondary);
+    font-size: var(--fs-md);
+    line-height: var(--lh-relaxed);
+  }
+
+  .blog-posts {
+    padding-top: var(--space-2xl);
+  }
+
+  .blog-featured {
+    border-bottom: 1px solid var(--color-border-dark);
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
+  }
+
+  .blog-layout {
+    display: grid;
+    gap: var(--space-2xl);
+    grid-template-columns: minmax(0, 1fr) 280px;
   }
 
   .blog-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-xl);
+    gap: var(--space-2xl) var(--space-xl);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  @media (max-width: 1024px) {
-    .blog-grid {
-      grid-template-columns: repeat(2, 1fr);
+  .blog-sidebar {
+    align-self: start;
+    border-top: 3px solid var(--color-text);
+    position: sticky;
+    top: calc(var(--navbar-height) + var(--space-xl));
+  }
+
+  .blog-sidebar h2 {
+    border-bottom: 1px solid var(--color-border-dark);
+    font-size: var(--fs-lg);
+    padding: var(--space-md) 0;
+  }
+
+  .blog-sidebar li {
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    display: flex;
+    font-size: var(--fs-sm);
+    justify-content: space-between;
+    padding: var(--space-md) 0;
+  }
+
+  .blog-sidebar strong {
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 980px) {
+    .blog-hero-inner,
+    .blog-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .blog-sidebar {
+      position: static;
     }
   }
 

@@ -12,9 +12,22 @@ interface Props {
   rating?: number;
   badge?: string;
   priceRange?: string;
+  variant?: 'standard' | 'compact' | 'featured';
 }
 
-const { title, description, pubDate, image, imageAlt, category, slug, rating, badge, priceRange } = Astro.props;
+const {
+  title,
+  description,
+  pubDate,
+  image,
+  imageAlt,
+  category,
+  slug,
+  rating,
+  badge,
+  priceRange,
+  variant = 'standard',
+} = Astro.props;
 
 const categoryLabels: Record<string, string> = {
   'produtos-fisicos': 'Produtos Físicos',
@@ -22,14 +35,6 @@ const categoryLabels: Record<string, string> = {
   'reviews': 'Reviews',
   'dicas': 'Dicas',
   'comparativos': 'Comparativos',
-};
-
-const categoryColors: Record<string, string> = {
-  'produtos-fisicos': '#c9a227',
-  'produtos-digitais': '#2d6a4f',
-  'reviews': '#1b4332',
-  'dicas': '#6c5ce7',
-  'comparativos': '#d4a373',
 };
 
 const badgeLabels: Record<string, string> = {
@@ -47,61 +52,32 @@ const formattedDate = pubDate.toLocaleDateString('pt-BR', {
 const ratingOutOf5 = rating ? Math.round((rating / 10) * 5 * 10) / 10 : undefined;
 ---
 
-<article class="post-card animate-on-scroll">
+<article class:list={['post-card', `post-card-${variant}`, 'animate-on-scroll']}>
   <a href={`/${slug}`} class="post-card-link">
-    <div class="post-card-image">
-      {image ? (
+    {image && (
+      <div class="post-card-image">
         <img src={image} alt={imageAlt || title} loading="lazy" />
-      ) : (
-        <div class="post-card-placeholder">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
-            <rect width="400" height="240" fill="#f5f7f5"/>
-            <circle cx="200" cy="105" r="28" fill="#1b4332" opacity="0.06"/>
-            <circle cx="200" cy="105" r="14" fill="#c9a227" opacity="0.15"/>
-            <rect x="150" y="155" width="100" height="6" rx="3" fill="#1b4332" opacity="0.06"/>
-            <rect x="165" y="170" width="70" height="4" rx="2" fill="#1b4332" opacity="0.04"/>
-          </svg>
-        </div>
-      )}
-      <div class="post-card-image-overlay"></div>
-      <span
-        class="post-card-category"
-        style={`--cat-color: ${categoryColors[category] || '#1b4332'}`}
-      >
-        {categoryLabels[category] || category}
-      </span>
-      {badge && (
-        <span class="post-card-badge">
-          {badgeLabels[badge] || badge}
-        </span>
-      )}
-    </div>
+        {badge && <span class="post-card-badge">{badgeLabels[badge] || badge}</span>}
+      </div>
+    )}
 
     <div class="post-card-body">
       <div class="post-card-meta">
-        <time class="post-card-date" datetime={pubDate.toISOString()}>
-          {formattedDate}
-        </time>
-        {ratingOutOf5 && (
-          <span class="post-card-rating">
-            <RatingStars rating={ratingOutOf5} size="sm" />
-          </span>
-        )}
+        <span class="post-card-category">{categoryLabels[category] || category}</span>
+        <time class="post-card-date" datetime={pubDate.toISOString()}>{formattedDate}</time>
       </div>
 
       <h3 class="post-card-title">{title}</h3>
       <p class="post-card-excerpt">{description}</p>
 
       <div class="post-card-footer">
-        <span class="post-card-read-more">
-          Continuar lendo
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </span>
-        {priceRange && (
-          <span class="post-card-price">{priceRange}</span>
+        {ratingOutOf5 && (
+          <span class="post-card-rating">
+            <RatingStars rating={ratingOutOf5} size="sm" />
+          </span>
         )}
+        {priceRange && <span class="post-card-price">{priceRange}</span>}
+        <span class="post-card-read-more">Ler análise</span>
       </div>
     </div>
   </a>
@@ -109,143 +85,123 @@ const ratingOutOf5 = rating ? Math.round((rating / 10) * 5 * 10) / 10 : undefine
 
 <style>
   .post-card {
-    background: var(--color-bg-pure);
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    border: 1px solid var(--color-border-light);
-    transition: all var(--transition-base);
+    background: transparent;
+    border-bottom: 1px solid var(--color-border);
     position: relative;
+    transition: border-color var(--transition-fast);
   }
 
   .post-card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-xl);
-    border-color: var(--color-border);
+    border-color: var(--color-text);
   }
 
   .post-card-link {
-    text-decoration: none;
     color: inherit;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    gap: var(--space-md);
     height: 100%;
+    text-decoration: none;
+  }
+
+  .post-card-standard .post-card-link,
+  .post-card-featured .post-card-link {
+    grid-template-rows: auto 1fr;
+  }
+
+  .post-card-compact .post-card-link {
+    grid-template-columns: 112px 1fr;
   }
 
   .post-card-image {
-    position: relative;
-    aspect-ratio: 5 / 3;
+    background: var(--color-bg-cool);
+    border: 1px solid var(--color-border);
     overflow: hidden;
+    position: relative;
+  }
+
+  .post-card-standard .post-card-image {
+    aspect-ratio: 16 / 10;
+  }
+
+  .post-card-featured .post-card-image {
+    aspect-ratio: 16 / 9;
+  }
+
+  .post-card-compact .post-card-image {
+    aspect-ratio: 1 / 1;
   }
 
   .post-card-image img {
-    width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform var(--transition-slow);
+    width: 100%;
   }
 
   .post-card:hover .post-card-image img {
-    transform: scale(1.06);
-  }
-
-  .post-card-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--color-bg-cool);
-    transition: background var(--transition-base);
-  }
-
-  .post-card:hover .post-card-placeholder {
-    background: var(--color-primary-surface);
-  }
-
-  .post-card-placeholder svg {
-    width: 100%;
-    height: 100%;
-  }
-
-  .post-card-image-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.04) 100%);
-    pointer-events: none;
-  }
-
-  .post-card-category {
-    position: absolute;
-    top: var(--space-md);
-    left: var(--space-md);
-    padding: 0.3rem 0.85rem;
-    font-size: 0.68rem;
-    font-weight: var(--fw-semibold);
-    color: var(--cat-color);
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    border-radius: var(--radius-full);
-    text-transform: uppercase;
-    letter-spacing: var(--ls-wider);
+    transform: scale(1.025);
   }
 
   .post-card-badge {
-    position: absolute;
-    top: var(--space-md);
-    right: var(--space-md);
-    padding: 0.3rem 0.75rem;
-    font-size: 0.6rem;
-    font-weight: var(--fw-bold);
+    background: var(--color-primary);
     color: #fff;
-    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
-    border-radius: var(--radius-full);
+    font-size: 0.65rem;
+    font-weight: var(--fw-extrabold);
+    left: var(--space-sm);
+    padding: 0.25rem 0.45rem;
+    position: absolute;
     text-transform: uppercase;
-    letter-spacing: var(--ls-wider);
-    box-shadow: var(--shadow-gold);
+    top: var(--space-sm);
   }
 
   .post-card-body {
     display: flex;
-    flex-direction: column;
     flex: 1;
-    padding: var(--space-xl) var(--space-xl) var(--space-lg);
+    flex-direction: column;
+    min-width: 0;
+    padding: 0 0 var(--space-lg);
+  }
+
+  .post-card-standard .post-card-body,
+  .post-card-featured .post-card-body {
+    padding-top: var(--space-sm);
   }
 
   .post-card-meta {
-    display: flex;
     align-items: center;
-    gap: var(--space-md);
-    margin-bottom: var(--space-md);
+    color: var(--color-text-muted);
+    display: flex;
     flex-wrap: wrap;
-  }
-
-  .post-card-date {
     font-size: var(--fs-xs);
-    color: var(--color-text-faint);
+    font-weight: var(--fw-bold);
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
     text-transform: uppercase;
-    letter-spacing: var(--ls-wide);
   }
 
-  .post-card-rating {
-    display: flex;
-    align-items: center;
+  .post-card-category {
+    color: var(--color-primary);
   }
 
   .post-card-title {
-    font-family: var(--font-heading);
     font-size: var(--fs-xl);
-    font-weight: var(--fw-bold);
-    margin-bottom: var(--space-sm);
+    font-weight: var(--fw-extrabold);
     line-height: var(--lh-snug);
-    color: var(--color-text);
-    letter-spacing: var(--ls-tight);
+    margin-bottom: var(--space-sm);
+    transition: color var(--transition-fast);
+  }
+
+  .post-card-featured .post-card-title {
+    font-size: var(--fs-3xl);
+    line-height: var(--lh-tight);
+  }
+
+  .post-card-compact .post-card-title {
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    font-size: var(--fs-md);
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    transition: color var(--transition-fast);
   }
 
   .post-card:hover .post-card-title {
@@ -253,48 +209,57 @@ const ratingOutOf5 = rating ? Math.round((rating / 10) * 5 * 10) / 10 : undefine
   }
 
   .post-card-excerpt {
-    font-size: var(--fs-sm);
-    color: var(--color-text-muted);
-    line-height: var(--lh-relaxed);
-    margin-bottom: var(--space-lg);
+    color: var(--color-text-secondary);
     display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    font-weight: var(--fw-light);
     flex: 1;
+    font-size: var(--fs-sm);
+    line-height: var(--lh-relaxed);
+    margin-bottom: var(--space-md);
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .post-card-compact .post-card-excerpt {
+    display: none;
   }
 
   .post-card-footer {
+    align-items: center;
+    color: var(--color-text-muted);
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: var(--space-md);
-    border-top: 1px solid var(--color-border-light);
-  }
-
-  .post-card-read-more {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-sm);
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-semibold);
-    color: var(--color-primary);
-    letter-spacing: var(--ls-wide);
-    transition: gap var(--transition-fast);
-  }
-
-  .post-card:hover .post-card-read-more {
+    flex-wrap: wrap;
     gap: var(--space-md);
+    margin-top: auto;
+  }
+
+  .post-card-rating {
+    display: flex;
   }
 
   .post-card-price {
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-semibold);
-    color: var(--color-accent-dark);
     background: var(--color-accent-surface);
-    padding: 0.2rem 0.65rem;
-    border-radius: var(--radius-full);
-    letter-spacing: var(--ls-wide);
+    color: var(--color-accent-dark);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-extrabold);
+    padding: 0.16rem 0.45rem;
+  }
+
+  .post-card-read-more {
+    color: var(--color-primary);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-extrabold);
+    margin-left: auto;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 560px) {
+    .post-card-compact .post-card-link {
+      grid-template-columns: 96px 1fr;
+    }
+
+    .post-card-featured .post-card-title {
+      font-size: var(--fs-2xl);
+    }
   }
 </style>
